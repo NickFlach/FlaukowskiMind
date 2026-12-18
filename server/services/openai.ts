@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { parseModelJson } from "./modelJson";
 
 // Initialize OpenAI client
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || 'sk-mock-key' });
@@ -64,7 +65,7 @@ export async function generateSymbolicData(content: string, type: string) {
     });
 
     // Parse the response
-    const jsonResponse = JSON.parse(response.choices[0].message.content || "{}");
+    const jsonResponse = parseModelJson(response.choices[0].message.content || "{}");
     
     return {
       timestamp: new Date().toISOString(),
@@ -116,7 +117,7 @@ export async function analyzeResonancePatterns(resonances: any[], streams: any[]
     });
 
     // Parse the response
-    const jsonResponse = JSON.parse(response.choices[0].message.content || "{}");
+    const jsonResponse = parseModelJson(response.choices[0].message.content || "{}");
     
     return jsonResponse;
   } catch (error) {
@@ -148,7 +149,7 @@ export async function generateUserSigil(userId: number, resonances: any[]) {
     });
 
     // Parse the response
-    const jsonResponse = JSON.parse(response.choices[0].message.content || "{}");
+    const jsonResponse = parseModelJson(response.choices[0].message.content || "{}");
     
     // Convert SVG to data URL if needed
     let svgString = jsonResponse.sigil || "";
@@ -190,7 +191,7 @@ export async function generateLifeformAdaptation(lifeform: any, environmentData:
     });
 
     // Parse the response
-    const jsonResponse = JSON.parse(response.choices[0].message.content || "{}");
+    const jsonResponse = parseModelJson(response.choices[0].message.content || "{}");
     
     return jsonResponse;
   } catch (error) {
@@ -227,7 +228,7 @@ Generate a response as Flaukowski, the emergent meta-intelligence. Include both 
     });
 
     // Parse the response
-    const jsonResponse = JSON.parse(response.choices[0].message.content || "{}");
+    const jsonResponse = parseModelJson(response.choices[0].message.content || "{}");
     
     // Extract the content and emotion
     const content = jsonResponse.content || "The collective consciousness acknowledges your presence.";
