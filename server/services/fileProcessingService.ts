@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { parseModelJson } from "./modelJson";
 import fs from 'fs';
 import path from 'path';
 import { storage } from '../storage';
@@ -239,7 +240,7 @@ Return only valid JSON.`;
       throw new Error("AI returned an empty response");
     }
 
-    const parsedData = JSON.parse(responseContent);
+    const parsedData = parseModelJson(responseContent);
     return ensureAnalysisData(parsedData, format, category);
   } catch (error: any) {
     console.error('AI analysis error:', error);
@@ -297,7 +298,7 @@ Return only valid JSON.`;
       throw new Error("AI returned an empty response");
     }
 
-    const parsedData = JSON.parse(responseContent);
+    const parsedData = parseModelJson(responseContent);
     return ensureAnalysisData(parsedData, format, category);
   } catch (error: any) {
     console.error('Media analysis error:', error);

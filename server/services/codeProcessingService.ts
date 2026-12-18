@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { parseModelJson } from "./modelJson";
 import fs from 'fs';
 import path from 'path';
 import { storage } from '../storage';
@@ -128,7 +129,7 @@ async function analyzeCodeWithAI(codeContent: string, fileExt: string): Promise<
     }
 
     try {
-      return JSON.parse(content);
+      return parseModelJson(content);
     } catch (parseError) {
       console.error("Failed to parse OpenAI response as JSON:", parseError);
       // Return a simplified structure if parsing fails
